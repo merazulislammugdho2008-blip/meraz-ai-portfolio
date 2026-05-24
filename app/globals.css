@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter", "Inter Fallback";
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback";
+
+  --color-background: oklch(0.13 0.02 260);
+  --color-foreground: oklch(0.95 0.01 260);
+  --color-card: oklch(0.16 0.02 260);
+  --color-card-foreground: oklch(0.95 0.01 260);
+  --color-popover: oklch(0.16 0.02 260);
+  --color-popover-foreground: oklch(0.95 0.01 260);
+  --color-primary: oklch(0.7 0.18 200);
+  --color-primary-foreground: oklch(0.13 0.02 260);
+  --color-secondary: oklch(0.22 0.03 260);
+  --color-secondary-foreground: oklch(0.95 0.01 260);
+  --color-muted: oklch(0.22 0.02 260);
+  --color-muted-foreground: oklch(0.65 0.02 260);
+  --color-accent: oklch(0.6 0.2 280);
+  --color-accent-foreground: oklch(0.95 0.01 260);
+  --color-destructive: oklch(0.55 0.2 25);
+  --color-destructive-foreground: oklch(0.95 0.01 260);
+  --color-border: oklch(0.28 0.03 260);
+  --color-input: oklch(0.22 0.02 260);
+  --color-ring: oklch(0.7 0.18 200);
+
+  --color-glow-primary: oklch(0.7 0.25 200);
+  --color-glow-accent: oklch(0.6 0.25 280);
+
+  --radius: 0.75rem;
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Optimized glow effect - uses will-change for GPU acceleration */
+.glow-text {
+  text-shadow: 0 0 20px var(--color-glow-primary),
+    0 0 40px var(--color-glow-primary);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px var(--color-glow-primary),
+    inset 0 0 15px rgba(0, 200, 255, 0.05);
+}
+
+/* Lightweight grid background - CSS only, no JS */
+.cyber-grid {
+  background-image: linear-gradient(
+      rgba(0, 200, 255, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(0, 200, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Subtle scan line effect - pure CSS */
+.scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
+  );
+  pointer-events: none;
+}
+
+/* Optimized pulse animation */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Typing cursor blink */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effect - optimized with transform */
+.hover-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px var(--color-glow-primary);
+}
+
+/* Focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
